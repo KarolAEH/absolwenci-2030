@@ -1,19 +1,22 @@
 # Absolwenci 2030
 
-Prototyp ankiety pracodawców dla projektu Executive MBA. Treść opiera się na wersji 0.3 ankiety. Wersja interaktywna 0.4 do pilotażu wprowadza dobór tematów według funkcji biznesowej.
+[Otwórz ankietę dla pracodawców](https://absolwenci-2030.vercel.app/)
 
-[Otwórz ankietę](https://absolwenci-2030.vercel.app/)
+Wersja 0.5 pilotażu Executive MBA zawiera wyłącznie pytania zamknięte. Respondent wybiera jeden główny obszar odpowiedzialności z 12 możliwości. Osobno zaznacza branżę organizacji i stanowisko absolwenta. Pozycje „Inny obszar” i „Inna branża” nie wymagają opisu. Do pilotażu zapraszamy osoby spoza sektora medycznego.
 
 ## Scenariusze do testów
-1. Wybierz finanse. Otwórz zakres i odznacz kontrolę jakości. Liczba ocen spadnie z 18 do 16.
-2. Przejdź do końca, odśwież stronę, wpisz uwagę i pobierz CSV lub JSON. Wyślij uwagi prowadzącemu swoim zwykłym kanałem.
-3. Zacznij nowy test. Porównaj produkcję z HR. Sprawdź też własny obszar oraz pełny zestaw 28 ocen.
 
-## Dane i analiza
-Odpowiedzi są przechowywane lokalnie w przeglądarce. Nie ma centralnej bazy ani mechanizmu wysyłania odpowiedzi. Używaj fikcyjnych danych i rozpocznij nowy test przed oddaniem wspólnego urządzenia innej osobie. Czas testu obejmuje przerwy.
+1. Wybierz finanse oraz produkcję przemysłową. Sprawdź listę stanowisk. Wskaż po jednym lub dwóch priorytetach w zakresie wiedzy i umiejętności.
+2. Wybierz konkretne grupy kierunków w 2026 r. i inne w 2030 r. Zmień prognozę na „Takie jak w 2026 r.” i upewnij się, że dodatkowa lista znika.
+3. Oceń 18 pozycji. Wskaż do trzech priorytetów na 2030 r. oraz przewidywane zmiany. Sprawdź, czy tylko odpowiedź „Tak” otwiera listę przyczyn.
+4. Po zakończeniu możesz ocenić dopasowanie pytań i pobrać wyniki. Odśwież stronę, sprawdź podsumowanie i porównaj je z eksportem. Rozpocznij nowy test w innym obszarze.
 
-Plik CSV ma kodowanie UTF-8 z BOM i separator średnikowy. test_id łączy wiersze z jednej próby. Każdy eksport zawiera tylko wybrane tematy. Nieobecny kod oznacza pominięcie pytania. ND oznacza „nie dotyczy”, TP „trudno powiedzieć”, a 0 „bez zmian”. Liczby od −2 do +2 opisują kierunek i siłę oczekiwanej zmiany znaczenia. JSON zawiera również nazwy wybranych obszarów.
+## Jak odczytać wyniki
 
-Część wspólna obejmuje K01–K04 oraz po dwie pozycje S01, S03, S04 i S12. Pozostałe osiem tematów można włączyć lub wyłączyć. Profil sugeruje trzy z nich. Branża i funkcja są osobne. Zespół dobiera uczestników spoza sektora medycznego. Brak automatycznej weryfikacji branży. 
+Wszyscy oceniają K01–K04 oraz po dwie pozycje S01, S03, S04 i S12. Pozostałe sześć ocen wynika z wyboru obszaru odpowiedzialności. Między obszarami porównuj tylko wspólne pozycje. Brak pytania w danym profilu nie jest oceną zerową. ND oznacza „nie dotyczy”, TP „trudno powiedzieć”, a 0 „bez zmian”. Liczby od −2 do +2 opisują kierunek i siłę oczekiwanej zmiany znaczenia.
 
-Dane startowe w index.html to areas (profile i przykłady), domains (pary umiejętności), K (rodzaje wiedzy) oraz core i extra (zakres). Po zmianie schematu zmień również identyfikator lokalnego zapisu key.
+CSV używa UTF-8 z BOM i separatora średnikowego. Pole test_id łączy wiersze z jednej próby. Każdy wybór w pytaniu wielokrotnym ma oddzielny wiersz z tym samym kodem pytania. W JSON odpowiedzi wielokrotne są tablicami. Kolejność odpowiedzi nie oznacza rankingu. Pytania warunkowe pojawiają się w eksporcie tylko wtedy, gdy dotyczyły respondenta.
+
+## Dane testowe
+
+Odpowiedzi pozostają lokalnie w przeglądarce pod wybranym adresem. Brak centralnej bazy i automatycznej wysyłki. Zapis wersji 0.4 nie jest importowany do wersji 0.5. Czas testu obejmuje przerwy. Uruchom nowy test przed przekazaniem wspólnego urządzenia innej osobie.
