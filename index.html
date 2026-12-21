@@ -26,11 +26,26 @@ select{cursor:pointer;text-overflow:ellipsis}
 .checks label:has(:disabled){color:#64738e;background:#f8f9fc;cursor:default}
 fieldset{min-width:0}.checks input{margin:0}.hint{font-size:14px;color:#516381;margin-top:5px}
 @media(max-width:520px){.grid{gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}.area{min-height:71px;font-size:13px;padding:10px 6px}.area svg{width:24px;height:24px}}
+.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.legendBox{background:#f2f5ff;border-radius:12px;padding:11px 14px;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;color:#405376;line-height:1.35;font-size:13px;margin:12px 0 0}
+.legendBox span{display:flex;align-items:baseline;gap:6px}.legendBox b{color:#2844d2;min-width:21px}
+.legendBox.short{display:flex;flex-wrap:wrap;gap:5px 16px}.short b{min-width:auto}
+.pair{margin-top:20px;padding-top:18px;border-top:1px solid #e4e9f4}
+.pair h2{font-size:18px;letter-spacing:-.3px}.pair p{font-size:15px;line-height:1.4;margin-top:5px;color:#253b60}.pair .example{font-size:14px;color:#50648b;margin-top:3px}
+.year{display:flex;align-items:center;gap:13px;margin-top:9px}.year legend{float:left;min-width:44px;font-weight:650;font-size:15px}.year .scale{flex:1;margin:0}
+.skill{margin:12px 0 0}.skill p:first-child{font-weight:550}.skill .rating{margin:0}.skill .scale{margin-top:7px}
+.err{display:block;color:#a52a39;font-size:14px;margin:7px 0}.err~.warn{display:none}
+.checks label:has(:disabled){background:#f8f9fc}.checks label:has(:checked){font-weight:550}
+.checks{align-items:stretch}.sectiontitle{font-size:16px}
+@media(min-width:761px){aside .steps{position:sticky;top:24px}}
+@media(max-width:600px){.legendBox{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px}.legendBox b{min-width:0}.year{gap:4px}.year legend{min-width:37px;font-size:13px}.scale{gap:3px;grid-template-columns:repeat(7,minmax(0,1fr))}.scale span{font-size:13px}.pair h2{font-size:17px}.meter{width:63px}.eyebrow{letter-spacing:.5px}}
+@media(max-width:365px){.year{display:block}.year legend{float:none;margin-bottom:4px}}
+
 </style>
 <body>
 <header><div class="top">
 <div class="logo"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><path fill="#2949e4" d="M1 7 18 13V36L1 29Z"/><path fill="#5778fa" d="M39 7 21 13V36L39 29Z"/><path fill="#93acff" d="M21 2 34 1 34 6 21 10Z"/></svg><div>Absolwenci <span>2030</span></div></div>
-<div class="meta"><span class="test"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M8 3h8m-6 0v7L4 20q0 1 2 1h12q2 0 2-1l-6-10V3M8 14h8"/></svg>Wersja testowa</span><button class="ghost" data-act="reset" aria-label="Zacznij od nowa"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.4 7"/></svg><span>Zacznij od nowa</span></button></div></div>
+<div class="meta"><span class="test"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M8 3h8m-6 0v7L4 20q0 1 2 1h12q2 0 2-1l-6-10V3M8 14h8"/></svg>Pilotaż 0.6</span><button class="ghost" data-act="reset" aria-label="Zacznij od nowa"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.4 7"/></svg><span>Zacznij od nowa</span></button></div></div>
 </header>
 <div class="shell">
 <aside><h2>Ankieta dla pracodawców</h2><nav aria-label="Etapy ankiety" class="steps"></nav><div id="art"></div></aside>
@@ -65,238 +80,267 @@ function wave(){
 }
 wave();
 icons.splice(8,0,'M8 3h8v5H8zM12 8v4M5 16v-4h14v4M2 16h6v5H2zm14 0h6v5h-6z','M12 3v18M6 21h12M3 6h18M5 6l-4 9h8zm14 0-4 9h8z','M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v8');
-const areas=[
-['Finanse',[2,7,10],'młodszy analityk finansowy','marża brutto','cena a rentowność','kalkulacja kosztów','budżet działu'],
-['Sprzedaż',[2,8,9],'specjalista ds. sprzedaży','wartość zamówienia','wysokość rabatu a marża','przygotowanie oferty','oferta dla klienta'],
-['Marketing',[2,5,7],'asystent marketingu','zasięg kampanii','dobór grupy a wyniki kampanii','segmentacja klientów','plan kampanii'],
-['HR i rekrutacja',[6,8,9],'asystent HR','rotacja pracowników','liczba zgłoszeń a czas rekrutacji','ocena aplikacji','plan wdrożenia pracownika'],
-['IT i technologie',[6,7,10],'młodszy programista','interfejs aplikacji','obciążenie a czas odpowiedzi','testowanie aplikacji','aktualizacja aplikacji'],
-['Logistyka',[2,6,8],'młodszy logistyk','stan magazynowy','czas dostawy a zapas','planowanie dostaw','harmonogram dostaw'],
-['Produkcja',[6,10,11],'młodszy inżynier','tolerancja wymiaru','tempo produkcji a jakość','pomiar elementów','raport z kontroli partii'],
-['Administracja',[6,8,9],'specjalista ds. administracji','termin rozpatrzenia sprawy','brak załącznika a czas obsługi','rejestrowanie wniosków','obsługa wniosku'],
-['Zarządzanie',[2,8,9],'asystent zarządu','cel operacyjny','zasoby a termin realizacji','planowanie projektu','przegląd wyników projektu'],
-['Prawo i zgodność',[6,9,10],'asystent prawny','termin umowny','zakres umowy a odpowiedzialność stron','weryfikacja dokumentów','analiza umowy'],
-['Edukacja i badania',[2,5,7],'asystent badawczy','cel badania','dobór próby a wiarygodność wniosków','analiza wyników','opracowanie materiałów'],
-['Inny obszar',[5,8,9],'asystent projektu','podstawowe pojęcia zawodowe','zmiana terminu a przebieg prac','realizacja zlecenia','projekt zespołu']];
-const domains=[null,
-['Informacja i źródła','Odszukać informację potrzebną do wykonania zadania.','Sprawdzić wiarygodność źródła informacji.'],
-['Analiza danych','Obliczyć typowy wskaźnik na podstawie danych.','Wyjaśnić znaczenie wyniku analizy dla zespołu.'],
-['Komunikacja','Przygotować pisemną odpowiedź na zapytanie.','Dostosować treść wiadomości do odbiorcy.'],
-['Rozwiązywanie problemów','Zastosować znaną metodę rozwiązania problemu.','Ustalić, na czym polega zgłoszony problem.'],
-['Twórczość','Zaproponować kilka pomysłów na rozwiązanie.','Rozwinąć wybrany pomysł w konkretną propozycję.'],
-['Procesy','Przeprowadzić sprawę według ustalonej procedury.','Zaproponować usprawnienie procedury.'],
-['Narzędzia cyfrowe','Użyć gotowej funkcji programu, np. eksportu danych.','Dostosować ustawienia programu do zadania.'],
-['Planowanie i koordynacja','Ułożyć harmonogram prac.','Zmienić plan po opóźnieniu jednego z etapów.'],
-['Współpraca','Uzgodnić podział pracy w zespole.','Pogodzić rozbieżne oczekiwania w zespole.'],
-['Kontrola jakości','Sprawdzić, czy wynik spełnia podane kryteria.','Rozpoznać błąd, którego nie obejmuje lista kontrolna.'],
-['Czynności techniczne','Wykonać standardową czynność przy użyciu urządzenia.','Dostosować pracę urządzenia do nowych warunków.'],
-['Uczenie się','Opanować nową czynność na podstawie instrukcji.','Samodzielnie dobrać metodę nauki nowej czynności.']];
-const core=[1,3,4,12];
-const K=['Zna fachowe pojęcia używane w pracy.','Rozumie zależności między przyczynami a skutkami.','Zna metody stosowane w typowych zadaniach.','Wie, kiedy własna wiedza nie wystarcza do oceny sprawy.'];
-const steps=['Odpowiedzialność','Profil absolwenta','Kierunki studiów','Wiedza i umiejętności','Priorytety i wnioski'];
-const labels={sector:'Branża organizacji',role:'Stanowisko dla absolwenta',know:'Wiedza kluczowa w 2026 r.',skills:'Umiejętności kluczowe w 2026 r.',edu:'Kryterium kierunku w 2026 r.',majors:'Grupy kierunków w 2026 r.',demand:'Zapotrzebowanie do 2030 r.',future:'Kryterium kierunku w 2030 r.',majors30:'Grupy kierunków w 2030 r.',priority:'Priorytety na 2030 r.',reason:'Zmiany wymagań',why:'Powody zmian',feedback:'Dopasowanie pytań do obszaru pracy'};
-const roles=[
- ['młodszy księgowy','asystent audytu'],
- ['doradca klienta','asystent sprzedaży'],
- ['specjalista ds. mediów społecznościowych','młodszy analityk marketingowy'],
- ['młodszy rekruter','asystent ds. kadr i płac'],
- ['tester oprogramowania','specjalista wsparcia IT','młodszy analityk danych'],
- ['asystent ds. zakupów','młodszy spedytor'],
- ['technik produkcji','kontroler jakości'],
- ['asystent biura','referent'],
- ['asystent projektu','młodszy analityk biznesowy'],
- ['młodszy specjalista ds. zgodności','asystent ds. umów'],
- ['asystent dydaktyczny','koordynator szkoleń'],
- ['asystent zespołu','młodszy specjalista']
-];
-const majors=['Ekonomia i finanse','Zarządzanie i biznes','Marketing i komunikacja','Informatyka','Matematyka i statystyka','Inżynieria i technika','Transport i logistyka','Prawo i administracja','Psychologia i nauki społeczne','Pedagogika','Nauki humanistyczne i języki','Nauki przyrodnicze i rolnicze','Sztuka i projektowanie','Inna grupa kierunków'];
-const study=['Wybrane kierunki','Dowolny kierunek','Nie rekrutujemy absolwentów','Trudno powiedzieć'];
-const knowledge=['Pojęcia fachowe','Zależności przyczynowo-skutkowe','Metody pracy','Granice własnej wiedzy'];
-const lists={
- sector:['Administracja publiczna','Budownictwo i nieruchomości','Doradztwo i usługi profesjonalne','Edukacja i nauka','Energetyka i gospodarka komunalna','Finanse i ubezpieczenia','Handel','Hotelarstwo, gastronomia i turystyka','Informacja i telekomunikacja (IT)','Kultura, media i rozrywka','Produkcja przemysłowa','Rolnictwo, leśnictwo i rybołówstwo','Transport, logistyka i magazynowanie','Usługi dla biznesu (BPO / SSC)','Inna branża'],
- role:()=>[area()[2],...roles[s.area<0?areas.length-1:s.area],'inne stanowisko','różne stanowiska','nie dotyczy','trudno powiedzieć'],
- know:knowledge,skills:()=>included().map(n=>domains[n][0]),
- edu:study,majors,demand:['Mniejsze','Podobne','Większe','Trudno powiedzieć'],
- future:['Takie jak w 2026 r.','Wybrane kierunki','Dowolny kierunek','Nie planujemy rekrutacji absolwentów','Trudno powiedzieć'],majors30:majors,
- priority:()=>[...knowledge,...lists.skills()],
- reason:['Tak','Nie przewiduję zmian','Trudno powiedzieć'],
- why:['Zmiany technologiczne','Potrzeby klientów','Organizacja pracy','Przepisy i normy','Sytuacja na rynku pracy','Strategia organizacji','Inne czynniki'],
- feedback:['Bardzo słabe','Słabe','Średnie','Dobre','Bardzo dobre','Trudno ocenić']
-};
-const options=id=>typeof lists[id]==='function'?lists[id]():lists[id];
-const limits={know:2,skills:2,majors:majors.length,majors30:majors.length,priority:3,why:3};
-const isActive=k=>!(k==='majors'&&s.fields.edu!=='Wybrane kierunki'||k==='majors30'&&s.fields.future!=='Wybrane kierunki'||k==='why'&&s.fields.reason!=='Tak');
-function activeFields(){return Object.keys(labels).filter(isActive)}
-function valid(k,v=s.fields[k]){
- const opts=options(k);
- return limits[k]?Array.isArray(v)&&v.length>0&&v.length<=limits[k]&&new Set(v).size===v.length&&v.every(x=>opts.includes(x)):opts.includes(v)
-}
-const grades=[['−−','Znacznie zmaleje',-2],['−','Nieco zmaleje',-1],['0','Bez zmian',0],['+','Nieco wzrośnie',1],['++','Znacznie wzrośnie',2],['ND','Nie dotyczy','ND'],['TP','Trudno powiedzieć','TP']];
-const key='absolwenci-pilot-05';
-const fresh=()=>({area:-1,page:0,block:0,fields:{},scores:{},done:false,start:null});
-let s=fresh(),persistent=true;
-function save(){try{localStorage.setItem(key,JSON.stringify(s));persistent=true}catch{persistent=false}}
-function area(){return areas[s.area]||areas[areas.length-1]}
-function name(){return area()[0]}
-const included=()=>[...core,...area()[1]].sort((a,b)=>a-b);
-try{
- const old=JSON.parse(localStorage.getItem(key));
- if(old&&Number.isInteger(old.area)&&old.area>=-1&&old.area<areas.length&&Number.isInteger(old.page)&&old.page>=0&&old.page<5&&Number.isInteger(old.block)&&old.block>=0&&old.block<5&&old.fields&&old.scores){
- s=old;
- if(Object.keys(s.fields).some(k=>!activeFields().includes(k)||!valid(k))||Object.keys(s.scores).some(k=>!grade(k))||(s.page>0&&(s.area<0||!s.start))||(s.done&&(!activeFields().every(k=>k==='feedback'||valid(k))||questions().some(q=>!grade(q.id)))))s=fresh()
- }
-}catch{s=fresh()}
-function questions(){
- return [...K.map((text,i)=>({id:'K0'+(i+1),text,domain:0})),...included().flatMap(n=>[1,2].map(j=>({id:'S'+String(n).padStart(2,'0')+'.'+(j===1?'A':'B'),text:domains[n][j],domain:n})))];
-}
-function blocks(){let all=questions(),res=[];for(let i=0;i<all.length;i+=4)res.push(all.slice(i,i+4));return res}
-function grade(id){return grades.find(g=>g[2]===s.scores[id])}
+const areas=["Finanse", "Sprzedaż", "Marketing", "HR i rekrutacja", "IT i technologie", "Logistyka", "Produkcja", "Administracja", "Zarządzanie", "Prawo i zgodność", "Edukacja i badania", "Inny obszar"];
+const sectors=["Administracja publiczna", "Budownictwo i nieruchomości", "Doradztwo i usługi profesjonalne", "Edukacja i nauka", "Energetyka i gospodarka komunalna", "Finanse i ubezpieczenia", "Handel", "Hotelarstwo, gastronomia i turystyka", "IT, informacja i telekomunikacja", "Kultura, media i rozrywka", "Produkcja przemysłowa", "Rolnictwo, leśnictwo i rybołówstwo", "Transport, logistyka i magazynowanie", "Usługi dla biznesu (BPO / SSC)", "Inna branża"];
+const K=[["Fakty i pojęcia", "Znajomość terminów, definicji, wartości i parametrów."], ["Zasady i zależności", "Rozumienie mechanizmów oraz związków między przyczyną a skutkiem."], ["Metody i procedury", "Wiedza o tym, jak przebiega zadanie i kiedy stosować daną metodę."], ["Granice własnej wiedzy", "Świadomość własnych ograniczeń, możliwych błędów i sposobów uczenia się."], ["Wiedza specjalistyczna", "Znajomość własnej dziedziny zawodowej, niezależnie od konkretnego pracodawcy."], ["Wiedza o organizacji i jej otoczeniu", "Znajomość specyfiki firmy, jej procesów, klientów i rynku."], ["Wiedza interdyscyplinarna", "Rozumienie powiązań między różnymi dziedzinami."], ["Wiedza o technologii i AI", "Rozumienie zasad działania, możliwości, ograniczeń i ryzyka technologii cyfrowych, w tym sztucznej inteligencji."]];
+const examples=[["marża brutto", "cena a rentowność", "kalkulacja kosztów", "kiedy ocena ryzyka wymaga konsultacji", "zasady rachunkowości", "źródła przychodów firmy", "finanse i informatyka", "ograniczenia prognoz generowanych przez AI"], ["wartość zamówienia", "wysokość rabatu a marża", "przygotowanie oferty", "jak własne założenia wpływają na ocenę potrzeb klienta", "zasady negocjacji", "segmenty klientów firmy", "sprzedaż i psychologia", "ograniczenia automatycznej oceny szans sprzedaży"], ["zasięg kampanii", "dobór grupy a wyniki kampanii", "segmentacja klientów", "ryzyko błędnej interpretacji reakcji odbiorców", "zasady pozycjonowania marki", "zwyczaje klientów marki", "marketing i psychologia", "zasady doboru odbiorców przez algorytmy"], ["rotacja pracowników", "liczba zgłoszeń a czas rekrutacji", "ocena aplikacji", "wpływ własnych uprzedzeń na ocenę kandydatów", "prawo pracy", "zasady awansu w organizacji", "psychologia i ekonomia pracy", "ryzyko stronniczości modelu oceny aplikacji"], ["interfejs aplikacji", "obciążenie a czas odpowiedzi", "testowanie aplikacji", "kiedy potrzebna jest konsultacja z ekspertem od bezpieczeństwa", "architektura systemów", "zależności między usługami firmy", "informatyka i prawo", "źródła błędów w kodzie wygenerowanym przez AI"], ["stan magazynowy", "czas dostawy a zapas", "planowanie dostaw", "kiedy brakuje wiedzy do oceny ryzyka dostawy", "gospodarka magazynowa", "sieć dostawców firmy", "transport i ekonomia", "ograniczenia prognoz czasu dostawy"], ["tolerancja wymiaru", "tempo produkcji a jakość", "pomiar elementów", "kiedy zwrócić się do technologa", "materiałoznawstwo", "organizacja pracy zakładu", "inżynieria i ochrona środowiska", "ograniczenia systemu wykrywania wad"], ["termin rozpatrzenia sprawy", "brak załącznika a czas obsługi", "rejestrowanie wniosków", "kiedy zasadna jest konsultacja prawna", "zasady postępowania administracyjnego", "obieg dokumentów w organizacji", "administracja i informatyka", "ryzyko błędnego odczytu dokumentów"], ["cel operacyjny", "zasoby a termin realizacji", "planowanie projektu", "wpływ własnych założeń na ocenę projektu", "zarządzanie projektami", "model biznesowy firmy", "zarządzanie i prawo", "ograniczenia symulacji biznesowych"], ["termin umowny", "zakres umowy a odpowiedzialność stron", "weryfikacja dokumentów", "kiedy interpretacja wykracza poza własną specjalizację", "prawo cywilne", "wewnętrzne zasady akceptacji umów", "prawo i finanse", "ryzyko podania przez AI nieistniejącego przepisu"], ["cel badania", "dobór próby a wiarygodność wniosków", "analiza wyników", "wpływ własnych przekonań na interpretację wyników", "metodologia badań", "profil uczestników zajęć", "pedagogika i statystyka", "ryzyko błędnych cytowań w tekstach generowanych przez AI"], ["podstawowe pojęcia zawodowe", "zmiana terminu a przebieg prac", "realizacja zlecenia", "kiedy skonsultować wynik z ekspertem", "standardy zawodowe", "podział zadań w organizacji", "zarządzanie i ekonomia", "ryzyko błędów w odpowiedziach AI"]];
+const domains=[["Zarządzanie informacją i wiedzą", ["Wyszukiwanie i kompilowanie informacji", "Weryfikowanie wiarygodności i poprawności informacji"], ["Zebranie informacji do raportu", "Sprawdzenie daty i źródła danych"], {"0": ["Gromadzenie danych rynkowych", "Weryfikacja źródeł danych"], "3": ["Wyszukiwanie informacji o rynku pracy", "Ocena wiarygodności informacji"], "4": ["Wyszukiwanie dokumentacji", "Weryfikacja poprawności dokumentacji"]}], ["Dane i analityka", ["Wykonywanie standardowych analiz danych", "Interpretowanie wyników i wyciąganie wniosków"], ["Obliczenie średniego czasu realizacji", "Wyjaśnienie, skąd wynika różnica między zespołami"], {"0": ["Obliczanie wskaźników", "Interpretowanie kondycji finansowej"], "6": ["Obliczanie wydajności", "Analiza przyczyn strat"], "2": ["Analiza wyników kampanii", "Ocena skuteczności działań"]}], ["Komunikacja i języki", ["Przygotowywanie standardowych treści pisemnych i językowych", "Formułowanie przekazu dostosowanego do odbiorcy i celu komunikacji"], ["Napisanie odpowiedzi według wzoru", "Wyjaśnienie tej samej kwestii klientowi i ekspertowi"], {"1": ["Przygotowywanie ofert", "Formułowanie argumentacji handlowej"], "3": ["Redagowanie komunikatów", "Dostosowanie przekazu do pracowników"], "7": ["Tłumaczenie korespondencji", "Wyjaśnianie złożonych zagadnień"]}], ["Rozwiązywanie problemów i podejmowanie decyzji", ["Rozwiązywanie problemów według znanych schematów", "Definiowanie problemów i podejmowanie decyzji w sytuacjach niejednoznacznych"], ["Zastosowanie instrukcji w typowej sytuacji", "Wybór działania przy sprzecznych informacjach"], {"4": ["Rozwiązywanie typowych błędów", "Decyzja o sposobie rozwiązania nietypowej awarii"], "0": ["Rozwiązywanie standardowych problemów rozliczeniowych", "Ocena alternatywnych decyzji inwestycyjnych"]}], ["Kreatywność i innowacje", ["Generowanie wariantów pomysłów i rozwiązań", "Rozwijanie oryginalnych koncepcji odpowiadających na określone potrzeby"], ["Zgłoszenie kilku pomysłów na usprawnienie", "Opracowanie rozwiązania dla grupy o nowych potrzebach"], {"2": ["Generowanie pomysłów na kampanie", "Tworzenie koncepcji pozycjonowania marki"], "6": ["Przygotowywanie wariantów projektu", "Opracowanie nowej koncepcji produktu"], "3": ["Generowanie propozycji szkoleń", "Projektowanie nowego modelu rozwoju pracowników"]}], ["Operacje i zarządzanie procesami", ["Wykonywanie standardowych procedur operacyjnych", "Projektowanie i optymalizowanie procesów"], ["Wykonanie kolejnych kroków procedury", "Przeprojektowanie obiegu zleceń"], {"7": ["Obsługa dokumentacji", "Projektowanie obiegu dokumentów"], "3": ["Realizowanie procesu rekrutacji", "Optymalizowanie procesu rekrutacyjnego"], "5": ["Obsługa zamówień", "Projektowanie procesów dostaw"]}], ["Technologia i systemy cyfrowe", ["Wykonywanie zadań przy użyciu aplikacji i systemów cyfrowych", "Konfigurowanie i łączenie narzędzi cyfrowych, w tym AI, w celu realizacji zadań"], ["Praca w arkuszu kalkulacyjnym", "Połączenie formularza z rejestrem spraw"], {"0": ["Obsługa arkuszy kalkulacyjnych", "Konfiguracja automatycznego przetwarzania danych"], "4": ["Tworzenie kodu", "Projektowanie rozwiązania integrującego systemy"], "2": ["Obsługa systemów reklamowych", "Konfiguracja procesów wspomaganych przez AI"]}], ["Planowanie i koordynacja", ["Przygotowywanie harmonogramów i monitorowanie realizacji zadań", "Ustalanie priorytetów i koordynowanie współzależnych działań"], ["Ułożenie harmonogramu zadań", "Zmiana priorytetów po opóźnieniu dostawcy"], {"6": ["Tworzenie harmonogramów", "Koordynacja zasobów produkcyjnych"], "3": ["Planowanie terminów szkoleń", "Koordynacja programu rozwoju pracowników"], "4": ["Monitorowanie zadań projektowych", "Koordynacja zależności pomiędzy projektami"]}], ["Relacje międzyludzkie i współpraca", ["Prowadzenie standardowych interakcji zawodowych", "Budowanie zaufania i zarządzanie złożonymi relacjami"], ["Udzielenie odpowiedzi na typowe pytanie", "Odbudowanie zaufania po sporze"], {"1": ["Obsługa standardowych zapytań", "Budowanie relacji z kluczowymi klientami"], "3": ["Prowadzenie rozmów informacyjnych", "Rozwiązywanie konfliktów"]}], ["Profesjonalny osąd i kontrola jakości", ["Sprawdzanie rezultatów według określonych kryteriów", "Samodzielna ocena rezultatów w sytuacjach wymagających profesjonalnego osądu"], ["Porównanie wyniku z listą wymagań", "Ocena ryzyka, którego nie obejmuje lista kontrolna"], {"0": ["Sprawdzanie poprawności dokumentów", "Ocena wiarygodności założeń finansowych"], "4": ["Testowanie oprogramowania", "Ocena bezpieczeństwa rozwiązania"], "9": ["Weryfikacja formalna dokumentów", "Ocena ryzyka prawnego"]}], ["Umiejętności praktyczne i wykonawcze", ["Wykonywanie standardowych czynności praktycznych", "Wykonywanie czynności praktycznych w niestandardowych warunkach"], ["Obsługa urządzenia według instrukcji", "Dostosowanie pracy urządzenia do zmienionych warunków"], {"6": ["Obsługa urządzeń", "Interwencja techniczna w sytuacji awaryjnej"], "5": ["Obsługa urządzeń magazynowych", "Fizyczna interwencja w sytuacji zakłócenia procesu"]}], ["Uczenie się i adaptacja", ["Przyswajanie i stosowanie nowych instrukcji oraz procedur", "Samodzielne zdobywanie kompetencji i adaptowanie sposobu pracy do nowych sytuacji"], ["Zastosowanie nowej instrukcji", "Samodzielne opanowanie nowej metody pracy"], {"0": ["Nauka nowych procedur rozliczeniowych", "Samodzielne opanowanie nowych metod analizy"], "6": ["Nauka obsługi urządzenia", "Dostosowanie sposobu pracy do nowej technologii"], "4": ["Nauka obsługi nowego narzędzia", "Samodzielne przekwalifikowanie technologiczne"]}]];
 const btn=(a,t,cl='primary',more='')=>'<button class="'+cl+'" data-act="'+a+'" '+more+'>'+t+'</button>';
 function pick(id,title,optional=false){
  return '<label class="field" id="f-'+id+'">'+title+(optional?' <small>(opcjonalnie)</small>':'')+'<select data-field="'+id+'"><option value="" '+(optional?'':'disabled ')+(!s.fields[id]?'selected':'')+'>Wybierz z listy</option>'+options(id).map((o,i)=>'<option value="'+i+'" '+(s.fields[id]===o?'selected':'')+'>'+esc(o)+'</option>').join('')+'</select></label>'
 }
-function choose(id,title){return '<fieldset id="f-'+id+'"><legend>'+title+'</legend><div class="options">'+options(id).map((o,i)=>btn('opt',esc(o),'choice '+(s.fields[id]===o?'on':''),'data-id="'+id+'" data-idx="'+i+'" aria-pressed="'+(s.fields[id]===o)+'"')).join('')+'</div></fieldset>'}
-function many(id,title){
- const values=s.fields[id]||[],limit=limits[id],opts=options(id);
- return '<fieldset id="f-'+id+'"><legend>'+title+'</legend><p class="hint">'+(limit===opts.length?'Zaznacz wszystkie pasujące odpowiedzi.':'Wybierz od 1 do '+limit+' odpowiedzi.')+'</p><div class="checks">'+opts.map((o,i)=>'<label><input type="checkbox" data-multi="'+id+'" value="'+i+'" '+(values.includes(o)?'checked':values.length>=limit?'disabled':'')+'>'+esc(o)+'</label>').join('')+'</div></fieldset>'
-}
-function assign(k,v){
- if(valid(k,v))s.fields[k]=v;else delete s.fields[k];
- for(const x of Object.keys(s.fields))if(!isActive(x))delete s.fields[x];
- save()
-}
-function heading(t,sub){return '<h1 tabindex="-1">'+t+'</h1><p class="lead">'+sub+'</p>'}
-function render(top=true){
- let html='',foot='',next='Dalej',f=s.fields,bs=blocks();
- s.block=Math.min(s.block,bs.length-1);
- $('.steps').innerHTML=steps.map((x,i)=>btn('jump','<i>'+(s.page>i||s.done?svg('M5 12l4 4L19 6',18):i+1)+'</i>'+x,'step '+(i<s.page||s.done?'past':''),'data-page="'+i+'" '+(s.page===i&&!s.done?'aria-current="step"':'')+(i>s.page||i===s.page&&!s.done?' disabled':''))).join('');
- if(s.done){complete();if(top)goTop();return}
- html='<div class="bar"><span class="eyebrow">Krok '+(s.page+1)+' z 5</span><div class="meter" aria-hidden="true"><div style="width:'+((s.page+1)*20)+'%"></div></div></div>';
- if(s.page===0){
- html+=heading('Za jaki obszar odpowiadasz?','Wybierz jeden główny obszar odpowiedzialności. Jeśli zajmujesz się kilkoma, wskaż ten, dla którego najlepiej znasz wymagania wobec absolwentów.');
- html+='<div class="grid" role="group" aria-label="Główny obszar odpowiedzialności">'+areas.map((a,i)=>btn('area',svg(icons[i])+a[0]+'<i></i>','area '+(i===s.area?'on':''),'aria-pressed="'+(i===s.area)+'" data-idx="'+i+'"')).join('')+'</div>';
- foot='<span class="muted">'+(s.area<0?'Jedna odpowiedź':'Wybrano · '+esc(name()))+'</span>';
- }else if(s.page===1){
- html+=heading('Profil absolwenta','Obszar odpowiedzialności · <b>'+esc(name())+'</b>. Pomyśl o osobie, która zaczyna pracę w Twoim zespole w 2026 r.');
- html+=pick('sector','W jakiej branży działa Twoja organizacja?')+pick('role','Na jakim stanowisku może zacząć absolwent?');
- html+=many('know','Jakie rodzaje wiedzy są dziś najważniejsze?')+many('skills','Które umiejętności są dziś najważniejsze?');
- }else if(s.page===2){
- html+=heading('Kierunki studiów','Pomyśl o rekrutacji absolwentów w obszarze <b>'+esc(name())+'</b>.');
- html+=choose('edu','Jakie kierunki studiów bierzecie pod uwagę w 2026 r.?');
- if(f.edu==='Wybrane kierunki')html+=many('majors','Które grupy kierunków bierzecie pod uwagę w 2026 r.?');
- html+=choose('demand','Jakie będzie zapotrzebowanie na absolwentów w Twoim zespole w 2030 r. w porównaniu z 2026 r.?');
- html+=choose('future','Jakie kierunki studiów według Ciebie będziecie brać pod uwagę w 2030 r.?');
- if(f.future==='Wybrane kierunki')html+=many('majors30','Które grupy kierunków będziecie brać pod uwagę w 2030 r.?');
- }else if(s.page===3){
- const batch=bs[s.block];
- html+=heading(s.block?'Umiejętności zawodowe':'Wiedza absolwenta','Jak zmieni się znaczenie poniższych '+(s.block?'umiejętności':'rodzajów wiedzy')+' w 2030 r. w porównaniu z 2026 r.?');
- html+='<div class="line"><strong>Zestaw '+(s.block+1)+' z '+bs.length+'</strong><span class="muted" id="counter"></span></div><div class="scope" style="margin-top:8px"><b>'+esc(name())+'</b><p>'+(s.block?'Przykładowy kontekst pracy: '+esc(area()[6])+'.':'Oceń wymagania wobec osób rozpoczynających pracę.')+'</p></div>';
- html+='<div class="scalehelp"><b>−−</b> znacznie zmaleje, <b>−</b> nieco zmaleje, <b>0</b> bez zmian, <b>+</b> nieco wzrośnie, <b>++</b> znacznie wzrośnie, <b>ND</b> nie dotyczy, <b>TP</b> trudno powiedzieć.</div>';
- let last=-1;
- batch.forEach((v,i)=>{
- if(v.domain!==0&&v.domain!==last)html+='<h2 class="sectiontitle">'+domains[v.domain][0]+'</h2>';
- last=v.domain;
- html+='<fieldset class="rating" id="f-'+v.id+'"><legend>'+esc(v.text)+(v.domain===0&&i<3?'<span class="sub" style="display:block">Przykład: '+esc(area()[3+i])+'.</span>':'')+'</legend><div class="scale">'+grades.map((g,j)=>'<label title="'+g[1]+'"><input type="radio" name="'+v.id+'" value="'+j+'" aria-label="'+g[1]+'" '+(grade(v.id)===g?'checked':'')+'><span>'+g[0]+'</span></label>').join('')+'</div></fieldset>';
- });
- }else{
- html+=heading('Priorytety na 2030 rok','Pomyśl o tym, czego absolwent będzie najbardziej potrzebować w obszarze <b>'+esc(name())+'</b>. Możesz wskazać również to, co pozostanie równie ważne jak dziś.');
- html+=many('priority','Które rodzaje wiedzy lub umiejętności będą najważniejsze?');
- html+=choose('reason','Czy do 2030 r. spodziewasz się zmian wymagań wobec absolwentów?');
- if(f.reason==='Tak')html+=many('why','Z czego mogą wynikać te zmiany?');
- html+='<div class="scope"><p>Po zakończeniu zobaczysz odpowiedzi i pobierzesz je do pliku. Nic nie zostanie wysłane do zespołu automatycznie.</p></div>';
- next='Zakończ test';
- }
- $('#main').innerHTML=html+'<div class="warn" role="alert"></div><div class="bottom"><div class="bar">'+(s.page===0?foot:btn('back','Wstecz','secondary'))+btn('next',next,'primary',s.page===0&&s.area<0?'disabled':'')+'</div></div>';
- counter();if(top)goTop();
-}
-function counter(){if($('#counter'))$('#counter').textContent=questions().filter(q=>grade(q.id)).length+' z '+questions().length+' ocen'}
-function goTop(){$('h1')?.focus({preventScroll:true});window.scrollTo(0,0)}
-function result(){
- const obj={version:'0.5-pilot',area:name(),topics:included().map(x=>domains[x][0]),durationSeconds:s.duration,fields:{},ratings:{}};
- activeFields().forEach(k=>obj.fields[k]={label:labels[k],value:valid(k)?s.fields[k]:''});
- questions().forEach(q=>obj.ratings[q.id]={text:q.text,answer:grade(q.id)?.[1],code:s.scores[q.id]});obj.test_id='test-'+s.start;return obj;
-}
-function csv(){
- const r=result(),rows=[['test_id','wersja','obszar','kod','pytanie','odpowiedź','wartość']];
- const row=(id,label,a,val='')=>rows.push(['test-'+s.start,r.version,r.area,id,label,a,val]);
- row('duration','Czas testu w sekundach',s.duration);
- for(const [id,v] of Object.entries(r.fields)){
- if(Array.isArray(v.value))for(const item of v.value)row(id,v.label,item);
- else row(id,v.label,v.value)
- }
- for(const [id,v] of Object.entries(r.ratings))row(id,v.text,v.answer,v.code);
- return '\uFEFF'+rows.map(line=>line.map(v=>{let a=String(v??'');if(typeof v==='string'&&/^[\s\uFEFF]*[=+@-]/.test(a))a="'"+a;return '"'+a.replaceAll('"','""')+'"'}).join(';')).join('\r\n')
-}
+
 function download(format){
  const a=document.createElement('a'),isCsv=format==='csv';
  const blob=new Blob([isCsv?csv():JSON.stringify(result(),null,2)],{type:isCsv?'text/csv;charset=utf-8':'application/json;charset=utf-8'});
  a.href=URL.createObjectURL(blob);a.download='pilot-mba-'+s.start+'.'+format;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
-function complete(){
- const r=result(),seconds=s.duration;
- const list=Object.values(r.fields).filter(v=>v.value&&v.label!==labels.feedback).map(v=>'<dt>'+v.label+'</dt><dd>'+esc(Array.isArray(v.value)?v.value.join(', '):v.value)+'</dd>').join('')+Object.values(r.ratings).map(q=>'<dt>'+esc(q.text)+'</dt><dd>'+esc(q.answer)+'</dd>').join('');
- $('#main').innerHTML='<div class="eyebrow">Test zakończony</div>'+heading('Dziękujemy za udział!','Twój obszar to <b>'+esc(name())+'</b>. Udzielono '+questions().length+' ocen. Czas od rozpoczęcia: '+Math.floor(seconds/60)+' min '+seconds%60+' s.')+
- '<div class="scope"><p>Odpowiedzi są tylko w tej przeglądarce. Aby przekazać je zespołowi, pobierz plik i udostępnij go samodzielnie.</p></div><details class="review"><summary>Przejrzyj odpowiedzi</summary><dl>'+list+'</dl></details>'+
- pick('feedback','Jak oceniasz dopasowanie pytań do Twojego obszaru pracy?',true)+
- '<div class="tools">'+btn('csv','Pobierz CSV')+btn('json','Pobierz JSON','secondary')+'</div><p class="status" role="status"></p><div class="bottom"><div class="bar">'+btn('edit','Edytuj odpowiedzi','link')+btn('reset','Nowy test','secondary')+'</div></div>';
-}
-function invalid(id,msg){
- const el=document.getElementById('f-'+id);
- $('.warn').textContent=msg;
- if(el){el.classList.add('invalid');el.querySelector('input,button,select')?.focus({preventScroll:true});el.scrollIntoView({block:'center'})}
-}
-function move(n,block=0){s.page=n;s.block=block;s.done=false;save();render()}
-function next(){
- let req=[];
- if(s.page===0&&s.area<0)return;
- if(s.page===1)req=['sector','role','know','skills'];
- if(s.page===2)req=['edu','majors','demand','future','majors30'];
- if(s.page===4)req=['priority','reason','why'];
- for(let k of req.filter(isActive))if(!valid(k))return invalid(k,'Wybierz odpowiedź w zaznaczonym miejscu, żeby przejść dalej.');
- if(s.page===3){
- const missing=blocks()[s.block].find(x=>!grade(x.id));
- if(missing)return invalid(missing.id,'Wybierz ocenę w zaznaczonym wierszu. Możesz też wybrać ND lub TP.');
- if(s.block<blocks().length-1)return move(3,s.block+1);
- }
- if(s.page===4){s.duration=Math.max(0,Math.round((Date.now()-s.start)/1000));s.done=true;save();render();return}
- move(s.page+1)
-}
-function setArea(i){
- if(i===s.area||!areas[i])return;
- const sector=s.fields.sector;s=fresh();if(sector)s.fields.sector=sector;
- s.area=i;s.start=Date.now();save();render(false);document.querySelector('.area.on').focus({preventScroll:true})
-}
+
 let afterModal;
 function modal(title,message,ok,fn){
  const d=$('#modal');afterModal=fn;
  d.innerHTML='<h2 id="modalHead">'+title+'</h2><p>'+message+'</p><div class="tools">'+(fn?btn('cancel','Anuluj','secondary'):'')+btn('confirm',ok)+'</div>';d.showModal()
 }
-document.addEventListener('change',e=>{
- const el=e.target,k=el.dataset.field,m=el.dataset.multi;
- if(k){assign(k,el.value===''?null:options(k)[Number(el.value)]);el.closest('.field').classList.remove('invalid')}
- if(el.type==='radio'){s.scores[el.name]=grades[Number(el.value)][2];el.closest('fieldset').classList.remove('invalid');save();counter()}
- if(m){
- const group=el.closest('fieldset'),inputs=[...group.querySelectorAll('input')],selected=inputs.filter(x=>x.checked).map(x=>options(m)[Number(x.value)]);
- assign(m,selected);inputs.forEach(x=>x.disabled=!x.checked&&selected.length>=limits[m]);group.classList.remove('invalid')
+
+const key='absolwenci-pilot-06';
+const options=id=>lists[id];
+const steps=['Profil respondenta','Wiedza','Umiejętności','Dziedziny wiedzy','Przyczyny zmian'];
+const starts=[0,2,6,13,14],last=14;
+const section=()=>starts.filter(i=>i<=s.page).length-1;
+const unknown=[['ND','Nie dotyczy'],['TP','Trudno powiedzieć']];
+const levels=[[0,'Wiedza niewymagana'],[1,'Wystarczy dostęp do źródeł zewnętrznych'],[2,'Podstawowa znajomość lub rozumienie'],[3,'Wiedza wystarczająca do samodzielnej pracy'],[4,'Pogłębiona wiedza specjalistyczna'],...unknown];
+const changes=[[-2,'Znaczny spadek'],[-1,'Spadek'],[0,'Bez istotnej zmiany'],[1,'Wzrost'],[2,'Znaczny wzrost'],...unknown];
+const labels={sector:'Branża organizacji',size:'Liczba osób zatrudnionych w organizacji',hiring:'Twój udział w zatrudnianiu absolwentów w ostatnich 3 latach',ai:'Jak szeroko wykorzystujecie AI w Twoim obszarze pracy?'};
+const lists={sector:sectors,size:['1–9','10–49','50–249','250–999','1000 i więcej','Trudno powiedzieć'],
+ hiring:['Brak udziału w rekrutacjach absolwentów','Udział w jednej rekrutacji','Udział w 2–5 rekrutacjach','Udział w co najmniej 6 rekrutacjach','Trudno powiedzieć'],
+ ai:['Nie korzystamy z AI','Testujemy pierwsze zastosowania','Regularnie używamy AI do wybranych zadań','AI jest częścią wielu codziennych procesów','Trudno powiedzieć']};
+const fields=['Rachunkowość','Finanse','Ekonomia','Prawo','Psychologia','Statystyka','Analiza danych','Programowanie','Sztuczna inteligencja','Cyberbezpieczeństwo','Zarządzanie','Marketing','Sprzedaż i negocjacje','Zarządzanie zasobami ludzkimi','Logistyka','Mechanika','Automatyka i robotyka','Inżynieria produkcji','Energetyka','Budownictwo','Ochrona środowiska','Języki obce','Komunikacja','Pedagogika','Inna dziedzina'];
+const causes={BUS:'Zmiana modelu biznesowego',MARKET:'Zmiany rynkowe',ORG:'Zmiany organizacyjne',REG:'Zmiany przepisów',TECH:'Inne technologie, np. automatyzacja bez AI',SUPPORT:'Wspomaganie pracy przez AI',ACCESS:'Łatwiejszy dostęp do wiedzy dzięki AI',TASK:'Przejmowanie wybranych zadań przez AI',OTHER:'Inna przyczyna',TP:'Trudno powiedzieć'};
+const code=(prefix,i)=>prefix+String(i+1).padStart(2,'0');
+const kRows=K.map(([title,desc],i)=>({id:code('K',i),title,desc,i}));
+const skills=domains.flatMap(([domain,items],i)=>items.map((title,j)=>({id:code('S',i)+'.'+'AB'[j],title,domain,i,j})));
+const rows=[...kRows,...skills],keys=q=>q.domain?[q.id]:[q.id+'.2026',q.id+'.2030'];
+const scale=id=>id.startsWith('K')?levels:changes;
+const ids=rows.flatMap(keys);
+const fresh=()=>({area:-1,start:null,page:0,fields:{},scores:{},top:[],up:[],down:[],drivers:{},done:false});
+let s=fresh(),persistent=true;
+const numeric=v=>typeof v==='number';
+const signed=n=>n>0?'+'+n:String(n).replace('-','−');
+const value=id=>s.scores[id],answer=id=>scale(id).find(([n])=>value(id)===n)?.[1];
+function delta(q){
+ const [a,b]=keys(q).map(value);
+ if(!numeric(a))return null;
+ return q.domain?a:numeric(b)?b-a:null
+}
+const changed=()=>rows.filter(q=>delta(q)!==null&&delta(q)!==0);
+const trend=q=>delta(q)>0?'wzrost':'spadek';
+const driving=()=>changed().filter(q=>Object.hasOwn(s.drivers,q.id));
+const byId=id=>rows.find(q=>q.id===id);
+const titles=id=>byId(id)?.title;
+const setOK=(a,allowed,max)=>Array.isArray(a)&&a.length<=max&&new Set(a).size===a.length&&a.every(v=>allowed.includes(v));
+const fieldIds=fields.map((_,i)=>code('D',i));
+const fieldLabel=id=>id==='NONE'?'Nie przewiduję takiej zmiany':id==='TP'?'Trudno powiedzieć':fields[fieldIds.indexOf(id)];
+function restore(){
+ try{
+ const d=JSON.parse(localStorage.getItem(key));if(!d)return;
+ if(!Number.isInteger(d.page)||d.page<0||d.page>last||!Number.isInteger(d.area)||d.area< -1||d.area>=areas.length||(d.page>0&&(d.area<0||!Number.isFinite(d.start))))return;
+ if(!Object.entries(d.fields).every(([k,v])=>Object.hasOwn(lists,k)&&lists[k].includes(v))||!Object.entries(d.scores).every(([id,v])=>ids.includes(id)&&scale(id).some(([x])=>x===v)))return;
+ if(!setOK(d.top,skills.map(q=>q.id),5)||![d.up,d.down].every(a=>setOK(a,[...fieldIds,'NONE','TP'],3)&&(a.length<2||a.every(id=>fieldIds.includes(id))))||d.up.some(x=>fieldIds.includes(x)&&d.down.includes(x)))return;
+ if(Object.keys(d.drivers).length>3||!Object.entries(d.drivers).every(([k,v])=>rows.some(q=>q.id===k)&&setOK(v,Object.keys(causes),Object.keys(causes).length)&&(!v.includes('TP')||v.length===1)))return;
+ s=d;trimDrivers();if(s.done&&(!Number.isFinite(s.duration)||ids.some(id=>!answer(id))||Object.keys(labels).some(k=>!s.fields[k])))s=fresh()
+ }catch{s=fresh()}
+}
+function save(){try{localStorage.setItem(key,JSON.stringify(s));persistent=true}catch{persistent=false}}
+function trimDrivers(){for(const id in s.drivers)if(!changed().some(q=>q.id===id))delete s.drivers[id]}
+const heading=(t,sub)=>`<h1 tabindex="-1">${t}</h1><p class="lead">${sub}</p>`;
+const profile=()=>areas[s.area];
+const pageRows=()=>s.page>=2&&s.page<6?kRows.slice((s.page-2)*2,(s.page-1)*2):s.page>=6&&s.page<12?skills.slice((s.page-6)*4,(s.page-5)*4):[];
+function rating(id,label){
+ return `<fieldset class="rating ${label?'year':''}" id="f-${id}"><legend>${label||'<span class="sr">'+esc(titles(id))+'</span>'}</legend><div class="scale">`+scale(id).map(([v,text],i)=>`<label title="${text}"><input type="radio" name="${id}" aria-label="${text}" value="${i}" ${value(id)===v?'checked':''}><span>${numeric(v)&&!label?signed(v):v}</span></label>`).join('')+'</div></fieldset>'
+}
+function ratings(){
+ const knowledge=s.page<6,part=knowledge?s.page-1:s.page-5;
+ let out=heading(knowledge?(part<=2?'Rodzaje wiedzy':'Zakres wiedzy'):'Znaczenie umiejętności',knowledge?'Jakiego poziomu wiedzy oczekujesz od absolwenta rozpoczynającego pracę w 2026 r.? Jakiego spodziewasz się w 2030 r.?':'Jak według Ciebie zmieni się znaczenie każdej umiejętności u absolwentów rozpoczynających pracę w 2030 r. w porównaniu z 2026 r.?');
+ out+=`<div class="line"><strong>${esc(profile())} · ${part} z ${knowledge?4:6}</strong><span class="muted" id="counter"></span></div><div class="legendBox ${knowledge?'':'short'}">`+(knowledge?levels:changes).map(([v,t])=>`<span><b>${numeric(v)&&!knowledge?signed(v):v}</b> ${t}</span>`).join('')+'</div>';
+ for(const q of pageRows()){
+ if(knowledge){
+ out+=`<section class="pair"><h2>${q.title}</h2><p>${q.desc}</p><p class="example">Np. ${examples[s.area][q.i]}.</p>${keys(q).map(id=>rating(id,id.slice(-4))).join('')}</section>`
+ }else{
+ const [title,,fallback,context]=domains[q.i];
+ if(!q.j)out+=`<section class="pair"><h2>${title}</h2>`;
+ out+=`<div class="skill"><p>${q.title}</p><p class="example">Np. ${(context[s.area]||fallback)[q.j].toLocaleLowerCase('pl')}.</p>${rating(q.id,'')}</div>`;
+ if(q.j)out+='</section>'
  }
- if($('.warn'))$('.warn').textContent='';
+ }
+ return out
+}
+function checks(group,items,values,max=Infinity,other=[]){
+ const exclusive=['NONE','TP'];
+ return `<div class="checks" id="f-${group}">`+items.map(([id,text])=>{
+ const on=values.includes(id),disabled=!on&&(other.includes(id)||(!exclusive.includes(id)&&(values.length>=max||values.some(v=>exclusive.includes(v)))));
+ return `<label><input type="checkbox" data-group="${group}" value="${id}" ${on?'checked':''} ${disabled?'disabled':''}>${esc(text)}</label>`
+ }).join('')+'</div>'
+}
+let showTop=false;
+function topSkills(){
+ return heading('Najważniejsze umiejętności dziś','Opcjonalnie wybierz do pięciu umiejętności kluczowych w 2026 r. Możesz wskazać również te, których znaczenie pozostanie bez zmian.')+`<details id="topSkills" ${s.top.length||showTop?'open':''}><summary>Wybierz umiejętności · ${s.top.length} z 5</summary>`+domains.map(([name],i)=>`<h2 class="sectiontitle">${name}</h2>`+checks('top'+i,skills.filter(q=>q.i===i).map(q=>[q.id,q.title]),s.top,5)).join('')+'</details>'
+}
+function subjectGroup(key){
+ const up=key==='up',opposite=s[up?'down':'up'],values=s[key];
+ const options=[...fieldIds,'NONE','TP'].filter(id=>!values.includes(id)&&(!fieldIds.includes(id)||!opposite.includes(id))&&(!values.length||fieldIds.includes(id)));
+ const name=up?'wzrostu':'spadku';
+ const selected=values.map(id=>btn('remove',esc(fieldLabel(id))+' ×','choice on','data-group="'+key+'" data-id="'+id+'" aria-label="Usuń wskazanie '+name+' – '+esc(fieldLabel(id))+'"')).join('');
+ const add=values.length<3&&!values.includes('NONE')&&!values.includes('TP');
+ return `<fieldset class="pair"><legend>Znaczenie których dziedzin najbardziej ${up?'wzrośnie':'zmaleje'}?</legend><p class="hint">Wybierz do trzech dziedzin. Kliknij zaznaczoną odpowiedź, aby ją usunąć.</p>${selected?'<div class="options">'+selected+'</div>':''}`+
+ (add?`<div class="field"><select aria-label="Dziedzina – prognoza ${name}" data-subject="${key}"><option disabled selected value="">${values.length?'Dodaj kolejną dziedzinę':'Wybierz z listy'}</option>`+options.map(id=>`<option value="${id}">${id==='NONE'?'Nie przewiduję '+name:fieldLabel(id)}</option>`).join('')+'</select></div>':'')+'</fieldset>'
+}
+function subjects(){
+ return heading('Dziedziny wiedzy','Które dziedziny zyskają lub stracą na znaczeniu w Twoim obszarze do 2030 r.? Wskazania są opcjonalne. Każdą dziedzinę możesz wskazać tylko w jednym kierunku.')+subjectGroup('up')+subjectGroup('down')
+}
+function drivers(){
+ const eligible=changed();
+ let out=heading('Co może wpłynąć na wymagania?',eligible.length?'Wybierz od jednej do trzech pozycji, dla których przewidujesz największe zmiany. Dla każdej wskaż możliwe przyczyny.':'W ocenach wiedzy i umiejętności nie ma wskazań wzrostu ani spadku. Pomijamy pytania o przyczyny zmian.');
+ if(eligible.length){
+ out+=`<div class="line"><strong>Zmiany w Twoich ocenach</strong><span class="muted">Wybrano ${driving().length} z ${Math.min(3,eligible.length)}</span></div>`;
+ out+=checks('focus',eligible.map(q=>[q.id,q.title+' · '+trend(q)]),Object.keys(s.drivers),3);
+ for(const q of driving())out+=`<fieldset><legend>${q.title} · ${trend(q)}</legend><p class="hint">Co może odpowiadać za tę zmianę? Zaznacz wszystkie pasujące przyczyny.</p>`+checks('why'+q.id,Object.entries(causes),s.drivers[q.id])+'</fieldset>'
+ }
+ return out+pick('ai',labels.ai)+'<div class="scope"><p>Po zakończeniu zobaczysz swoje wyniki. Odpowiedzi zostają w tej przeglądarce. Możesz je pobrać i samodzielnie udostępnić zespołowi.</p></div>'
+}
+function render(top=true){
+ const stage=section(),i=s.page;
+ $('.steps').innerHTML=steps.map((x,j)=>btn('jump','<i>'+(stage>j||s.done?svg('M5 12l4 4L19 6',18):j+1)+'</i>'+x,'step '+(j<stage||s.done?'past':''),'data-page="'+starts[j]+'" '+(stage===j&&!s.done?'aria-current="step"':'')+(starts[j]>=i&&!s.done?' disabled':''))).join('');
+ if(s.done){complete();if(top)goTop();return}
+ let html=`<div class="bar"><span class="eyebrow">Etap ${stage+1} z 5 · ${steps[stage]}</span><div class="meter" aria-hidden="true"><div style="width:${(i+1)*100/(last+1)}%"></div></div></div>`;
+ if(i===0){
+ html+=heading('Za jaki obszar odpowiadasz?','Wybierz główny obszar odpowiedzialności. Dopasujemy przykłady do Twojej pracy. Wszyscy oceniają te same 8 kategorii wiedzy i 24 umiejętności absolwentów.');
+ html+='<div class="grid" role="group" aria-label="Główny obszar odpowiedzialności">'+areas.map((a,j)=>btn('area',svg(icons[j])+a+'<i></i>','area '+(j===s.area?'on':''),'aria-pressed="'+(j===s.area)+'" data-idx="'+j+'"')).join('')+'</div>';
+ }else if(i===1){
+ html+=heading('Twoja organizacja',`Twój obszar to <b>${profile()}</b>. Odpowiadaj z perspektywy zespołu, który znasz najlepiej.`);
+ for(const id of ['sector','size','hiring'])html+=pick(id,labels[id]);
+ html+='<div class="scope"><p>Pomyśl o absolwencie studiów wyższych rozpoczynającym pracę. Najpierw porównasz wymagany poziom wiedzy w 2026 i 2030 r., potem ocenisz zmiany znaczenia poszczególnych umiejętności.</p></div>'
+ }else if(i<12)html+=ratings();
+ else if(i===12)html+=topSkills();
+ else if(i===13)html+=subjects();
+ else html+=drivers();
+ const prev=i?btn('back','Wstecz','secondary'):'<span class="muted">'+(s.area<0?'Jedna odpowiedź':'Wybrano · '+profile())+'</span>';
+ const nextText=i===last?'Zakończ test':(i===12&&!s.top.length||i===13&&!s.up.length&&!s.down.length)?'Pomiń':'Dalej';
+ $('#main').innerHTML=html+'<div class="warn" role="alert"></div><div class="bottom"><div class="bar">'+prev+btn('next',nextText,'primary',!i&&s.area<0?'disabled':'')+'</div></div>';
+ counter();if(top)goTop()
+}
+function counter(){if($('#counter'))$('#counter').textContent=ids.filter(answer).length+' z 40 ocen'}
+function goTop(){$('h1')?.focus({preventScroll:true});window.scrollTo(0,0)}
+function invalid(id,msg){
+ const el=document.getElementById('f-'+id);
+ $('.warn').textContent=msg;
+ if(el){
+ el.classList.add('invalid');el.querySelector('input:not(:disabled),button,select')?.focus({preventScroll:true});
+ const tip=document.createElement('span');tip.className='err';tip.textContent=msg;el.after(tip);el.scrollIntoView({block:'center'})
+ }
+}
+function clearErrors(){document.querySelectorAll('.err').forEach(el=>el.remove());document.querySelectorAll('.invalid').forEach(el=>el.classList.remove('invalid'));if($('.warn'))$('.warn').textContent=''}
+function move(page){s.page=page;s.done=false;save();render()}
+function next(){
+ clearErrors();
+ if(!s.page&&s.area<0)return;
+ if(s.page===1)for(const id of ['sector','size','hiring'])if(!s.fields[id])return invalid(id,'Wybierz odpowiedź z listy.');
+ for(const id of pageRows().flatMap(keys))if(!answer(id))return invalid(id,'Wybierz ocenę. Możesz też wskazać ND lub TP.');
+ if(s.page===last){
+ if(changed().length&&!driving().length)return invalid('focus','Wskaż przynajmniej jedną pozycję.');
+ for(const q of driving())if(!s.drivers[q.id].length)return invalid('why'+q.id,'Wskaż przyczynę lub wybierz „Trudno powiedzieć”.');
+ if(!s.fields.ai)return invalid('ai','Wybierz odpowiedź z listy.');
+ s.duration=Math.max(0,Math.round((Date.now()-s.start)/1000));s.done=true;save();render();return
+ }
+ move(s.page+1)
+}
+function setArea(i){
+ if(!areas[i]||i===s.area)return;
+ s.area=i;s.start??=Date.now();save();render(false);$('.area.on').focus({preventScroll:true})
+}
+function setScore(id,index){
+ if(!ids.includes(id)||!scale(id)[index])return;
+ const val=scale(id)[index][0];
+ if(value(id)!==val)delete s.drivers[id.startsWith('K')?id.split('.')[0]:id];
+ s.scores[id]=val;save();counter()
+}
+function toggle(group,id,on){
+ if(group==='focus'){
+ if(on&&driving().length<3&&changed().some(q=>q.id===id))s.drivers[id]=[];
+ if(!on)delete s.drivers[id];return
+ }
+ const why=group.startsWith('why'),k=why?group.slice(3):group.startsWith('top')?'top':group;
+ const parent=why?s.drivers:s;
+ let arr=parent[k];if(!Array.isArray(arr))return;
+ if(!on){parent[k]=arr.filter(x=>x!==id);return}
+ const allowed=why?Object.keys(causes):k==='top'?skills.map(q=>q.id):[...fieldIds,'NONE','TP'];
+ if(!allowed.includes(id)||arr.includes(id))return;
+ if(['NONE','TP'].includes(id)){parent[k]=[id];return}
+ if(fieldIds.includes(id)&&s[k==='up'?'down':'up'].includes(id))return;
+ arr=arr.filter(x=>!['NONE','TP'].includes(x));
+ if(arr.length<(why?Infinity:k==='top'?5:3))parent[k]=[...arr,id]
+}
+function result(){
+ const answers={};
+ for(const q of rows)for(const id of keys(q))answers[id]={label:q.title+(q.domain?'':' · '+id.slice(-4)),value:answer(id),code:value(id)};
+ const gaps=domains.map(([title],i)=>{
+ const a=delta(skills[2*i]),b=delta(skills[2*i+1]);
+ return {id:code('S',i),title,gap:a===null||b===null?null:b-a}
+ });
+ return {version:'0.6-pilot',test_id:'test-'+s.start,area:profile(),durationSeconds:s.duration,fields:{...s.fields},ratings:answers,
+ knowledgeChange:Object.fromEntries(kRows.map(q=>[q.id,delta(q)])),skillGaps:gaps,
+ topSkills:s.top.map(id=>({id,title:titles(id)})),growing:s.up.map(id=>({id,title:fieldLabel(id)})),declining:s.down.map(id=>({id,title:fieldLabel(id)})),
+ reasons:driving().map(q=>({id:q.id,title:q.title,change:delta(q),factors:s.drivers[q.id].map(id=>({id,title:causes[id]}))}))}
+}
+function csv(){
+ const r=result(),table=[['test_id','wersja','obszar','kod','pytanie','odpowiedź','wartość']];
+ const row=(id,label,v,c='')=>table.push([r.test_id,r.version,r.area,id,label,v,c]);
+ row('duration','Czas testu w sekundach',s.duration);
+ for(const [id,v] of Object.entries(r.fields))row(id,labels[id],v);
+ for(const [id,v] of Object.entries(r.ratings))row(id,v.label,v.value,v.code);
+ for(const q of kRows)row(q.id+'.delta',q.title,'2030 minus 2026',delta(q));
+ for(const q of r.skillGaps)row(q.id+'.gap',q.title,'B minus A',q.gap);
+ for(const [k,l] of [['topSkills','Najważniejsze dziś'],['growing','Wzrost znaczenia'],['declining','Spadek znaczenia']])for(const x of r[k])row(k,l,x.title,x.id);
+ for(const q of r.reasons)for(const x of q.factors)row(q.id+'.cause',q.title,x.title,x.id);
+ return '\uFEFF'+table.map(line=>line.map(v=>{let a=String(v??'');if(typeof v==='string'&&/^[\s\uFEFF]*[=+@-]/.test(a))a="'"+a;return '"'+a.replaceAll('"','""')+'"'}).join(';')).join('\r\n')
+}
+function complete(){
+ const r=result(),dt=(label,v)=>`<dt>${esc(label)}</dt><dd>${esc(v)}</dd>`;
+ let list=dt('Obszar odpowiedzialności',profile())+Object.entries(s.fields).map(([id,v])=>dt(labels[id],v)).join('');
+ list+=Object.values(r.ratings).map(a=>dt(a.label,a.value)).join('');
+ for(const [k,l] of [['topSkills','Najważniejsze dziś'],['growing','Dziedziny zyskujące na znaczeniu'],['declining','Dziedziny tracące na znaczeniu']])list+=dt(l,r[k].map(x=>x.title).join(', ')||'Pominięto');
+ for(const q of r.reasons)list+=dt('Przyczyny · '+q.title,q.factors.map(x=>x.title).join(', '));
+ const summary=(name,qs)=>`<div class="pair"><h2>${name}</h2><p>Wzrost (${qs.filter(q=>delta(q)>0).length}) · Bez zmian (${qs.filter(q=>delta(q)===0).length}) · Spadek (${qs.filter(q=>delta(q)<0).length}) · ND lub TP (${qs.filter(q=>delta(q)===null).length})</p></div>`;
+ $('#main').innerHTML='<div class="eyebrow">Test zakończony</div>'+heading('Twoje przewidywania na 2030 rok',`${profile()} · 40 ocen · ${Math.floor(s.duration/60)} min ${s.duration%60} s. Poniżej widzisz wyłącznie swoje odpowiedzi.`)+summary('Wymagany poziom wiedzy',kRows)+summary('Znaczenie umiejętności',skills)+
+ '<details class="review"><summary>Przejrzyj odpowiedzi</summary><dl>'+list+'</dl></details><div class="scope"><p>Odpowiedzi są tylko w tej przeglądarce. Aby przekazać je zespołowi, pobierz plik i udostępnij go samodzielnie.</p></div><div class="tools">'+btn('csv','Pobierz CSV')+btn('json','Pobierz JSON','secondary')+'</div><div class="bottom"><div class="bar">'+btn('back','Edytuj odpowiedzi','link')+btn('reset','Nowy test','secondary')+'</div></div>'
+}
+document.addEventListener('change',e=>{
+ const el=e.target,{field,group}=el.dataset;
+ clearErrors();
+ if(el.dataset.subject){const g=el.dataset.subject;toggle(g,el.value,true);save();render(false);document.querySelector('[data-subject="'+g+'"]')?.focus({preventScroll:true});return}
+ if(field){s.fields[field]=lists[field][Number(el.value)];save()}
+ if(el.type==='radio')setScore(el.name,Number(el.value));
+ if(group){
+ if(group.startsWith("top"))showTop=true;
+ toggle(group,el.value,el.checked);save();render(false);
+ document.querySelector('input[data-group="'+group+'"][value="'+el.value+'"]')?.focus({preventScroll:true})
+ }
 });
-document.addEventListener('click',async e=>{
+document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-act]');if(!b)return;
  const a=b.dataset.act;
+ if(a==='remove'){toggle(b.dataset.group,b.dataset.id,false);save();render(false);document.querySelector('[data-subject="'+b.dataset.group+'"]')?.focus({preventScroll:true});return}
  if(a==='area'){
  const i=+b.dataset.idx;
- if(i!==s.area&&(Object.keys(s.fields).some(k=>k!=='sector'&&s.fields[k])||Object.keys(s.scores).length))modal('Zmienić obszar pracy?','Zachowamy branżę organizacji i usuniemy pozostałe odpowiedzi z bieżącego testu. Dla nowego obszaru przygotujemy osobny zestaw pytań.','Zmień obszar',()=>setArea(i));else setArea(i)
- }else if(a==='reset')modal('Zacząć od nowa?','Usuniesz z tej przeglądarki odpowiedzi z bieżącego testu. Pobrane pliki pozostaną na urządzeniu.','Zacznij od nowa',()=>{s=fresh();save();render()});
- else if(a==='info')modal('Jak działa prototyp?','Wybierz główny obszar odpowiedzialności, a następnie branżę organizacji. Wszystkie pytania mają gotowe odpowiedzi. Każdy dostaje 12 wspólnych ocen oraz 6 dopasowanych do obszaru.<br><br>'+(persistent?'Odpowiedzi pozostają w tej przeglądarce do rozpoczęcia nowego testu.':'Pamięć lokalna jest niedostępna. Nie zamykaj karty podczas testu.')+' Nie wysyłamy ich na serwer. Możesz pobrać wyniki w formacie CSV lub JSON.','Rozumiem');
+ if(i!==s.area&&Object.keys(s.scores).length)modal('Zmienić obszar odpowiedzialności?','Zmienią się przykłady. Usuniemy oceny i wskazania dotyczące poprzedniego obszaru. Zachowamy branżę oraz wielkość organizacji.','Zmień obszar',()=>{const {sector,size}=s.fields;s=fresh();s.fields={sector,size};setArea(i)});else setArea(i)
+ }else if(a==='reset')modal('Zacząć od nowa?','Usuniesz z tej przeglądarki odpowiedzi z bieżącego testu. Pobrane pliki pozostaną na urządzeniu.','Zacznij od nowa',()=>{s=fresh();showTop=false;save();render()});
+ else if(a==='info')modal('Jak działa pilotaż?','Wybór obszaru dopasowuje przykłady. Ocenisz 8 kategorii wiedzy w dwóch latach i zmiany znaczenia 24 umiejętności. ND oznacza „nie dotyczy”, TP oznacza „trudno powiedzieć”.<br><br>'+(persistent?'Odpowiedzi pozostają w tej przeglądarce do rozpoczęcia nowego testu.':'Pamięć lokalna jest niedostępna. Nie zamykaj karty podczas testu.')+' Nie wysyłamy ich na serwer. Możesz pobrać wyniki w formacie CSV lub JSON.','Rozumiem');
  else if(a==='confirm'||a==='cancel'){$('#modal').close();if(a==='confirm'&&afterModal)afterModal()}
- else if(a==='opt'){const id=b.dataset.id;assign(id,options(id)[Number(b.dataset.idx)]);render(false);document.querySelector('#f-'+id+' .on')?.focus({preventScroll:true})}
  else if(a==='jump')move(+b.dataset.page);
- else if(a==='edit')move(4);
  else if(a==='next')next();
- else if(a==='back'){if(s.page===3&&s.block>0)move(3,s.block-1);else move(s.page-1,s.page===4?blocks().length-1:0)}
- else if(['csv','json'].includes(a))download(a);
+ else if(a==='back')move(s.done?last:s.page-1);
+ else if(['csv','json'].includes(a))download(a)
 });
-render(false);
+restore();render(false);
+
 </script>
 </body></html>
